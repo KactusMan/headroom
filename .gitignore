@@ -1,0 +1,6 @@
+/target
+/public
+/dist
+/app/gen/schemas
+.taste-skill
+.vercel

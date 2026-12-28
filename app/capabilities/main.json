@@ -1,0 +1,6 @@
+{
+  "identifier": "main",
+  "description": "The window may only listen for progress events. Everything else goes through Headroom's own commands.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

@@ -1,0 +1,29 @@
+[package]
+name = "headroom-core"
+description = "Finds, explains and safely removes files that waste drive space"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+dirs = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+windows-core = "0.62"
+
+[dependencies.windows]
+version = "0.62"
+features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_Registry",
+  "Win32_System_RestartManager",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+]
+
+[dev-dependencies]
+tempfile = "3"
