@@ -440,3 +440,63 @@ fn node_modules_in_use_or_without_a_project_file_is_kept_whole() {
     projects(&[&items[0]], &p, &mut out, |_| {});
     assert!(lib.exists() && out.freed == 0);
 }
+
+#[test]
+fn every_kind_of_project_folder_needs_the_file_that_rebuilds_it() {
+    let dir = tempfile::Builder::new()
+        .prefix("headroom-")
+        .tempdir()
+        .unwrap();
+    let p = places(dir.path());
+    let code = p.profile.join("code");
+    let big = 6 * MB;
+    let kinds: &[(&str, &[&str], &str, &[&str])] = &[
+        ("next", &["package.json"], ".next", &[]),
+        ("rust", &["Cargo.toml"], "target", &["CACHEDIR.TAG"]),
+        ("python", &["requirements.txt"], ".venv", &["pyvenv.cfg"]),
+        ("uv", &["pyproject.toml"], "env", &["pyvenv.cfg"]),
+        ("android", &["build.gradle.kts"], "build", &[]),
+        ("php", &["composer.lock"], "vendor", &[]),
+    ];
+    for (name, beside, folder, inside) in kinds {
+        for file in *beside {
+            put(&code.join(name).join(file), 10, 200);
+        }
+        for project in [name.to_string(), format!("{name}-bare")] {
+            put(&code.join(&project).join(folder).join("big.bin"), big, 200);
+            for file in *inside {
+                put(&code.join(&project).join(folder).join(file), 10, 200);
+            }
+        }
+    }
+    let tree = walk(dir.path(), &Progress::default()).unwrap();
+    let items = review::projects(&tree, &p, sys::now());
+    let found: HashSet<_> = items.iter().map(|i| i.name.clone()).collect();
+    let expected = kinds
+        .iter()
+        .map(|(name, _, folder, _)| format!("{name} \u{203a} {folder}"))
+        .collect();
+    assert_eq!(
+        found, expected,
+        "a folder without its project file is never offered"
+    );
+
+    let mut out = Outcome::default();
+    projects(&items.iter().collect::<Vec<_>>(), &p, &mut out, |_| {});
+    assert_eq!(
+        (out.done_items.len(), out.skipped.len()),
+        (kinds.len(), 0),
+        "{:?}",
+        out.skipped
+    );
+    for (name, beside, folder, _) in kinds {
+        assert!(
+            !code.join(name).join(folder).exists() && code.join(name).join(beside[0]).exists(),
+            "{name}"
+        );
+        assert!(
+            code.join(format!("{name}-bare")).join(folder).exists(),
+            "{name}"
+        );
+    }
+}

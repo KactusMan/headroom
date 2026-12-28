@@ -14,6 +14,6 @@ export default async ({ run, until, send, wait }) => {
   await run(`document.querySelectorAll('.page')[3].click()`); await save('site/img/programs.png');
   await send('Page.navigate', { url: 'http://localhost:4823/' });
   await size(1200, 630, 1); await wait(600);
-  await run(`document.documentElement.style.overflow = 'hidden'; document.querySelector('.bar nav').style.display = 'none'; document.querySelector('.under .button').style.display = 'none'; document.querySelector('.fine').style.display = 'none'`);
+  await run(`document.documentElement.style.overflow = 'hidden'; document.querySelector('.bar nav').style.display = 'none'; document.querySelector('.go').style.display = 'none'; document.querySelector('.hero').style.paddingTop = '20px'`);
   await wait(2200); await save('site/img/share.png');
 };

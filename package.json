@@ -1,0 +1,7 @@
+{
+  "name": "headroom-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node tools/build-site.mjs", "serve": "node tools/serve.mjs", "test": "node --test tools/middleware.test.mjs" },
+  "dependencies": { "@vercel/functions": "^3.0.0" }
+}

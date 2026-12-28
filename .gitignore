@@ -4,3 +4,4 @@
 /app/gen/schemas
 .taste-skill
 .vercel
+/node_modules

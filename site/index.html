@@ -3,125 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Headroom: free up your C: drive without guessing</title>
-<meta name="description" content="A free Windows app that finds what's filling your drive, explains it in plain words, and shows when each file was last used.">
+<title>Headroom, a free Windows drive cleaner</title>
+<meta name="description" content="Free up space on C: without guessing. Headroom explains what's filling your drive and shows when you last used it.">
 <link rel="canonical" href="https://headroom-gilt.vercel.app/">
+<link rel="alternate" type="text/markdown" href="/index.md">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Headroom">
+<meta property="og:title" content="Headroom, a free Windows drive cleaner">
+<meta property="og:description" content="Free up space on C: without guessing. Headroom explains what's filling your drive and shows when you last used it.">
 <meta property="og:url" content="https://headroom-gilt.vercel.app/">
-<meta property="og:title" content="Give C: some headroom">
-<meta property="og:description" content="Finds what's filling your Windows drive, explains it, and shows when each file was last used.">
 <meta property="og:image" content="https://headroom-gilt.vercel.app/img/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffc800">
+<meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131416" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/mark.svg">
 <link rel="preload" href="/fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://headroom-gilt.vercel.app/#site","name":"Headroom","url":"https://headroom-gilt.vercel.app/","publisher":{"@id":"https://headroom-gilt.vercel.app/#org"}},{"@type":"Organization","@id":"https://headroom-gilt.vercel.app/#org","name":"Headroom","url":"https://headroom-gilt.vercel.app/","logo":"https://headroom-gilt.vercel.app/mark.png","description":"The open-source project behind the Headroom drive cleaner for Windows.","sameAs":["https://github.com/KactusMan/headroom"],"founder":{"@type":"Person","name":"KactusMan","url":"https://github.com/KactusMan"},"contactPoint":{"@type":"ContactPoint","contactType":"technical support","url":"https://github.com/KactusMan/headroom/issues","availableLanguage":"en"}},{"@type":"SoftwareApplication","@id":"https://headroom-gilt.vercel.app/#app","name":"Headroom","url":"https://headroom-gilt.vercel.app/","description":"A free Windows drive cleaner that finds what's filling your drive, explains it in plain words, and shows when you last used it.","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11","softwareVersion":"0.2.0","fileSize":"4MB","downloadUrl":"https://github.com/KactusMan/headroom/releases/latest/download/Headroom-setup.exe","installUrl":"https://github.com/KactusMan/headroom/releases/latest/download/Headroom-setup.exe","screenshot":"https://headroom-gilt.vercel.app/img/overview.png","image":"https://headroom-gilt.vercel.app/img/share.png","isAccessibleForFree":true,"keywords":"Windows drive cleaner, free up C drive space, find unused files, delete node_modules, disk space analyzer","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://headroom-gilt.vercel.app/#org"}}]}</script>
 <script type="module" src="/site.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="word" href="/"><img src="/mark.svg" alt="" width="30" height="30">Headroom</a>
-  <nav aria-label="Main">
-    <a href="#try">Try it</a><a href="#ask">Can I delete it?</a><a href="#questions">Questions</a><a href="https://github.com/KactusMan/headroom">Source</a>
-  </nav>
+  <a class="word" href="/"><img src="/mark.svg" alt="" width="28" height="28"><span>Headroom</span></a>
+  <nav aria-label="Main"><a href="/#try">Try it</a><a href="/#ask">Can I delete it?</a><a href="/#questions">Questions</a><a class="keep" href="https://github.com/KactusMan/headroom">GitHub</a></nav>
 </header>
-
-<main>
+<main id="main">
   <section class="hero">
-    <h1><span class="line">Give C: some</span> <span class="line"><span class="plate" aria-hidden="true"><i></i><b id="plate">2.6</b><i></i></span> headroom</span></h1>
-    <div class="under">
-      <p>Headroom finds what&rsquo;s filling your Windows drive, explains it in plain words, and shows when you last used it.</p>
-      <a class="button" href="https://github.com/KactusMan/headroom/releases/latest/download/Headroom-setup.exe">Download for Windows</a>
-      <p class="fine">Free, 4 MB, for Windows 10 and 11</p>
+    <div class="hero-text">
+      <h1>Free up your C: drive without guessing</h1>
+      <p class="lead">Headroom is a free Windows drive cleaner. It explains what&rsquo;s filling your drive in plain words, and shows when you last used it.</p>
+      <div class="go"><a class="button" href="https://github.com/KactusMan/headroom/releases/latest/download/Headroom-setup.exe">Download for Windows</a><span class="fine">4 MB, for Windows 10 and 11</span></div>
     </div>
+    <figure><img src="/img/headroom-bridge.jpg" width="1024" height="768" fetchpriority="high" alt="A red railway bridge with a plate reading 15 feet 6 inches, headroom"><figcaption>Named after the sign that tells drivers how much room is left.</figcaption></figure>
   </section>
 
-  <section class="try" id="try">
-    <div class="try-head">
-      <h2>Go on, clean this laptop</h2>
-      <p>This is the real interface with a made-up drive behind it. Scan it, delete things, break nothing.</p>
-    </div>
+  <section id="try">
+    <div class="intro"><h2>Try it here first</h2><p>This is the real interface with a made-up laptop behind it. Scan the drive and delete whatever you like.</p></div>
     <iframe src="/app/" title="Headroom running on sample data" loading="lazy"></iframe>
   </section>
 
-  <section class="ask" id="ask">
-    <h2>Can I delete it?</h2>
-    <label class="query"><span class="hide">Name of a file or folder</span><input id="query" data-ui value="hiberfil.sys" autocomplete="off" spellcheck="false" maxlength="40"></label>
-    <div class="answer" id="answer" aria-live="polite">
-      <strong>Leave it alone</strong><p>Windows saves your open work here while the laptop hibernates. It can be several gigabytes, and that&rsquo;s normal.</p>
+  <section id="ask">
+    <div class="intro"><h2>Can I delete it?</h2><p>Type the name of a file or folder you&rsquo;ve seen on your own drive.</p></div>
+    <div class="ask-box">
+      <div>
+        <label class="query" for="query">File or folder name<input id="query" value="hiberfil.sys" autocomplete="off" spellcheck="false" maxlength="40"></label>
+        <div class="tries" id="tries" role="group" aria-label="Examples"></div>
+      </div>
+      <div class="answer" id="answer" aria-live="polite"><strong>Leave it alone</strong><p>Windows saves your open work here while the laptop hibernates. It can be several gigabytes, and that&rsquo;s normal.</p></div>
     </div>
-    <div class="tries" id="tries" aria-label="Examples"></div>
   </section>
 
   <section class="old">
     <div class="old-text">
       <h2>Old isn&rsquo;t the same as unused</h2>
-      <p>A video from last year might be your favourite or something you never opened. The date it was made can&rsquo;t tell you which.</p>
-      <p>Headroom checks three things: whether <em>you</em> opened it, whether anything has read it, and when it last changed. It shows you which one it&rsquo;s going by, so you can judge for yourself.</p>
-      <p>Backups get a warning instead. Sitting unopened is their job.</p>
+      <p>A video from last year might be your favourite, or something you never opened. The date it was made can&rsquo;t tell you which.</p>
+      <p>Headroom checks whether you opened it, whether anything has read it, and when it last changed. It shows which of those it&rsquo;s going by, so you can judge for yourself.</p>
+      <p>Backups get a warning instead, because sitting unopened is their job.</p>
     </div>
-    <div class="slip" data-ui>
+    <div class="slip">
       <h3>Lisbon trip raw footage.mp4</h3>
       <p class="slip-kind">Video, 6.4 GB</p>
       <p><span class="chip">Probably not needed</span></p>
       <dl><dt>Saved here</dt><dd>13 months ago</dd><dt>Last read</dt><dd>13 months ago</dd><dt>Opened by you</dt><dd>No record</dd><dt>Open now</dt><dd>No</dd></dl>
-      <p>No sign it&rsquo;s been opened since it was saved.</p>
     </div>
   </section>
 
-  <section class="gone">
-    <h2>It clears what others leave</h2>
+  <section>
+    <div class="intro"><h2>What it finds</h2></div>
     <div class="pairs">
-      <div><h3>Programs you forgot</h3><p>See when you last opened each one, then start its own uninstaller. Headroom also finds what stays behind: remove Android Studio and its SDK and virtual phones can still hold 19 GB.</p></div>
-      <div><h3>Every node_modules</h3><p>All your project folders in one list, longest unused first. Anything a dev server is using is left whole.</p></div>
-      <div><h3>Package caches and SDKs</h3><p>npm, Yarn, pnpm, pip, Gradle, Go, Cargo, NuGet, Composer, Playwright browsers and AI models.</p></div>
+      <div><h3>Programs you forgot</h3><p>See when you last used each one and start its own uninstaller. Headroom also finds what stays behind, such as Android Studio&rsquo;s SDK and virtual phones.</p></div>
+      <div><h3>Developer files</h3><p>Every node_modules, build folder and package cache in one list, longest unused first. Folders in use are left whole.</p></div>
       <div><h3>App leftovers</h3><p>Browser, Spotify, Discord, Slack and VS Code caches, crash reports and old Windows Update downloads.</p></div>
+      <div><h3>Your own large files</h3><p>Videos, installers and unfinished downloads you haven&rsquo;t opened in a while. Nothing is picked for you.</p></div>
     </div>
-    <p class="shot"><img src="/img/programs.png" width="2360" height="1240" loading="lazy" alt="Headroom's Programs page. Android Studio was last opened 13 months ago, and keeps 19.3 GB in other folders."></p>
+    <p class="shot"><img src="/img/programs.png" width="2360" height="1240" loading="lazy" alt="Headroom's Programs page. Android Studio was last used 13 months ago and keeps 19.3 GB in other folders."></p>
   </section>
 
-  <section class="never">
-    <h2>What it won&rsquo;t touch</h2>
-    <p class="names" id="names"><span>Windows</span>, <span>program files</span>, <span>app settings</span>, <span>saved sign-ins</span>, <span>password vaults</span>, <span>mail archives</span>, <span>virtual machines</span>, <span>SSH keys</span>, <span>your Git history</span>, <span>open files</span>, <span>anything changed since the scan</span>.</p>
-  </section>
-
-  <section class="how">
-    <h2>Mostly, you decide</h2>
-    <ol class="stages" data-ui>
-      <li class="s1"><strong>About a minute</strong></li><li class="s2"><strong>As long as you like</strong></li><li class="s3"><strong>Seconds</strong></li>
-    </ol>
-    <ol class="notes">
-      <li class="s1">First it scans. That changes nothing on your drive.</li><li class="s2">Then you look through what it found. None of your own files are picked for you.</li><li class="s3">Last, it clears. Your files go to the Recycle Bin.</li>
-    </ol>
-  </section>
-
-  <section class="origin">
-    <figure class="wide"><img src="/img/headroom-bridge.jpg" width="1024" height="768" loading="lazy" alt="A red railway bridge with a plate reading 15 feet 6 inches, headroom"></figure>
-    <div><h2>Named after the sign</h2><p>Bridges tell drivers how much room there is before they get stuck. Your C: drive should do the same.</p></div>
-    <figure><img src="/img/height-sign.jpg" width="1024" height="768" loading="lazy" alt="A round height limit sign, 4.8 metres, with an arrowhead above and below the number"></figure>
-    <figure><img src="/img/low-headroom.jpg" width="1024" height="768" loading="lazy" alt="A canal-side plate on a brick wall reading Caution low headroom"></figure>
+  <section class="duo">
+    <div><h2>What it won&rsquo;t touch</h2>
+      <ul class="never"><li>Windows itself</li><li>Program files</li><li>App settings</li><li>Saved sign-ins</li><li>Password vaults</li><li>Mail archives</li><li>Virtual machines</li><li>SSH keys</li><li>Git history</li><li>Files that are open</li></ul></div>
+    <div><h2>How it works</h2>
+      <ol class="steps"><li><h3>Scan</h3><p>Takes about a minute and changes nothing.</p></li><li><h3>Look through what it found</h3><p>Each item says what it is and what happens if you clear it.</p></li><li><h3>Clear</h3><p>Your own files go to the Recycle Bin, so you can put them back.</p></li></ol></div>
   </section>
 
   <section class="faq" id="questions">
     <h2>Questions</h2>
-    <div><h3>Windows warned me about the installer. Why?</h3><p>It isn&rsquo;t signed with a paid certificate, so Windows says it doesn&rsquo;t recognise the publisher. Choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. The source is public, so you can also build it yourself.</p></div>
-    <div><h3>Can I undo it?</h3><p>Your own files go to the Recycle Bin, and History puts them back. Caches and developer files are deleted for good, because apps make them again.</p></div>
-    <div><h3>Does it send anything anywhere?</h3><p>No. It has no account and no tracking, and your file names never leave your PC.</p></div>
-    <div><h3>How does it know when I opened a file?</h3><p>From Windows&rsquo; own Recent Items list and the last-read date on the file. If Windows isn&rsquo;t recording those dates, Headroom says so.</p></div>
-    <div><h3>Does it work on other drives?</h3><p>Yes, on any built-in or USB drive. Most caches live on the drive Windows is on, so that&rsquo;s where it finds the most.</p></div>
+    <dl>
+      <div><dt>Why does Windows warn me about the installer?</dt><dd>It isn&rsquo;t signed with a paid certificate, so Windows doesn&rsquo;t recognise the publisher. Choose &ldquo;More info&rdquo;, then &ldquo;Run anyway&rdquo;. The source is public, so you can also build it yourself.</dd></div>
+      <div><dt>Can I undo it?</dt><dd>Your own files go to the Recycle Bin, and History puts them back. Caches and developer files are deleted for good, because they can be downloaded or made again.</dd></div>
+      <div><dt>Does it send anything anywhere?</dt><dd>No. There&rsquo;s no account or tracking, and your file names never leave your PC. <a href="/privacy">Read the privacy page</a>.</dd></div>
+      <div><dt>How does it know when I opened a file?</dt><dd>From Windows&rsquo; own Recent Items list and the last-read date on the file. If Windows isn&rsquo;t recording those dates, Headroom says so.</dd></div>
+      <div><dt>Does it work on other drives?</dt><dd>Yes, on any built-in or USB drive. It finds the most on the drive Windows is on, because most caches live there.</dd></div>
+    </dl>
   </section>
 
   <section class="close">
-    <h2>Mind the gap. Then widen it.</h2>
-    <div><p>One small download, and C: can breathe again.</p><a class="button" href="https://github.com/KactusMan/headroom/releases/latest/download/Headroom-setup.exe">Download for Windows</a></div>
+    <div><h2>Ready to make some room?</h2><p>Free and open to read on GitHub.</p></div>
+    <a class="button" href="https://github.com/KactusMan/headroom/releases/latest/download/Headroom-setup.exe">Download for Windows</a>
   </section>
 </main>
-
-<footer>
-  <div class="foot">
-    <p>Photographs: &ldquo;<a href="https://www.flickr.com/photos/48600096354@N01/3297798319">Hackney headroom</a>&rdquo; by satguru; &ldquo;<a href="https://www.flickr.com/photos/39415781@N06/4739389806">Height restrictions sign</a>&rdquo; and &ldquo;<a href="https://www.flickr.com/photos/39415781@N06/5984730010">Caution low headroom</a>&rdquo; by ell brown. All <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
-    <p><a href="https://github.com/KactusMan/headroom">Source on GitHub</a></p>
-  </div>
-  <p class="giant" aria-hidden="true">Headroom</p>
+<footer class="foot">
+  <nav aria-label="Footer"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="https://github.com/KactusMan/headroom">Source code</a><a href="https://github.com/KactusMan/headroom/releases">Releases</a></nav>
+  <p>Bridge photograph: &ldquo;<a href="https://www.flickr.com/photos/48600096354@N01/3297798319">Hackney headroom</a>&rdquo; by satguru, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
 </footer>
 </body>
 </html>

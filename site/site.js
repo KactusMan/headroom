@@ -1,27 +1,15 @@
 const $ = (id) => document.getElementById(id);
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
 /* Each part of a section rises as it arrives. */
 const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
   if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
 }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.try-head > *, iframe, .ask > *, .old-text > *, .slip, .gone > h2, .pairs > div, .shot, .never > *, .how > h2, .stages, .notes li, .origin > *, .faq > h2, .faq > div > *, .close > *').forEach((el) => {
+document.querySelectorAll('main > section:not(.hero) > *').forEach((el) => {
   el.classList.add('rise');
-  el.style.setProperty('--d', `${([...el.parentElement.children].indexOf(el) % 4) * 0.075}s`);
+  el.style.setProperty('--d', `${([...el.parentElement.children].indexOf(el) % 4) * 0.06}s`);
   seen.observe(el);
 });
-
-/* The plate in the headline: free space going up as things are cleared. */
-if (!calm) {
-  const from = 2.6, to = 18.5, start = performance.now() + 900;
-  const step = (t) => {
-    const p = Math.min(1, Math.max(0, (t - start) / 1500));
-    $('plate').textContent = (from + (to - from) * (1 - (1 - p) ** 4)).toFixed(1);
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-} else $('plate').textContent = '18.5';
 
 /* Can I delete it? The answers match what the app says. */
 const LEAVE = ['', 'Leave it alone'], YES = ['yes', 'Yes, you can clear it'], CARE = ['care', 'Yes, but the right way'], YOURS = ['none', 'That one\u2019s your call'];
@@ -57,7 +45,7 @@ function answer() {
   const text = $('query').value.trim().toLowerCase().replace(/^.*[\\/](?=.)/, '');
   const hit = BOOK.find(([name]) => name.test(text));
   const [kind, title] = hit ? hit[1] : ['none', text ? 'Not one we know by name' : 'Type a file or folder'];
-  $('answer').className = `answer rise in ${kind}`;
+  $('answer').className = `answer ${kind}`;
   $('answer').querySelector('strong').textContent = title;
   $('answer').querySelector('p').textContent = hit ? hit[2] : text ? 'If you don\u2019t know what it is, leave it. Headroom looks at where a file is and what\u2019s around it before suggesting anything.' : 'Try something you\u2019ve seen on your own C: drive.';
   document.querySelectorAll('#tries button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === $('query').value));
@@ -71,9 +59,5 @@ TRIES.forEach((name) => {
 });
 $('query').addEventListener('input', answer);
 $('query').addEventListener('focus', () => $('query').select());
+answer();
 
-/* One name lit at a time. */
-const names = [...document.querySelectorAll('#names span')];
-let lit = 0;
-names[0].classList.add('lit');
-if (!calm) setInterval(() => { names[lit].classList.remove('lit'); lit = (lit + 1) % names.length; names[lit].classList.add('lit'); }, 1800);
